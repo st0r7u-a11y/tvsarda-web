@@ -1,95 +1,10 @@
 {
-  "updatedAt": "01/01/2027 14:54 UTC",
+  "updatedAt": "01/01/2027 15:39 UTC",
   "sources": {
     "videolina-tg": {
       "name": "Videolina TG",
       "pageUrl": "https://www.videolina.it/tg/edizioni",
-      "items": [
-        {
-          "title": "Servizi TG",
-          "date": "",
-          "pageUrl": "https://www.videolina.it/tg/servizi",
-          "mediaUrl": "",
-          "embedUrl": "https://www.googletagmanager.com/ns.html?id=GTM-564F7CG"
-        },
-        {
-          "title": "Anteprime",
-          "date": "",
-          "pageUrl": "https://www.videolina.it/tg/anteprime",
-          "mediaUrl": "",
-          "embedUrl": "https://www.googletagmanager.com/ns.html?id=GTM-564F7CG"
-        },
-        {
-          "title": "Musica Sarda",
-          "date": "",
-          "pageUrl": "https://www.videolina.it/video/musicasarda",
-          "mediaUrl": "",
-          "embedUrl": "https://www.googletagmanager.com/ns.html?id=GTM-564F7CG"
-        },
-        {
-          "title": "Ambiente e natura",
-          "date": "",
-          "pageUrl": "https://www.videolina.it/video/ambiente",
-          "mediaUrl": "",
-          "embedUrl": "https://www.googletagmanager.com/ns.html?id=GTM-564F7CG"
-        },
-        {
-          "title": "Cabaret",
-          "date": "",
-          "pageUrl": "https://www.videolina.it/video/cabaret",
-          "mediaUrl": "",
-          "embedUrl": "https://www.googletagmanager.com/ns.html?id=GTM-564F7CG"
-        },
-        {
-          "title": "Spettacolo",
-          "date": "",
-          "pageUrl": "https://www.videolina.it/video/spettacolo",
-          "mediaUrl": "",
-          "embedUrl": "https://www.googletagmanager.com/ns.html?id=GTM-564F7CG"
-        },
-        {
-          "title": "Cronaca",
-          "date": "",
-          "pageUrl": "https://www.videolina.it/video/cronaca",
-          "mediaUrl": "",
-          "embedUrl": "https://www.googletagmanager.com/ns.html?id=GTM-564F7CG"
-        },
-        {
-          "title": "Cultura",
-          "date": "",
-          "pageUrl": "https://www.videolina.it/video/cultura",
-          "mediaUrl": "",
-          "embedUrl": "https://www.googletagmanager.com/ns.html?id=GTM-564F7CG"
-        },
-        {
-          "title": "Enogastronomia",
-          "date": "",
-          "pageUrl": "https://www.videolina.it/video/enogastronomia",
-          "mediaUrl": "",
-          "embedUrl": "https://www.googletagmanager.com/ns.html?id=GTM-564F7CG"
-        },
-        {
-          "title": "Folklore e Tradizione",
-          "date": "",
-          "pageUrl": "https://www.videolina.it/video/tradizione",
-          "mediaUrl": "",
-          "embedUrl": "https://www.googletagmanager.com/ns.html?id=GTM-564F7CG"
-        },
-        {
-          "title": "Medicina e Salute",
-          "date": "",
-          "pageUrl": "https://www.videolina.it/video/salute",
-          "mediaUrl": "",
-          "embedUrl": "https://www.googletagmanager.com/ns.html?id=GTM-564F7CG"
-        },
-        {
-          "title": "Musica",
-          "date": "",
-          "pageUrl": "https://www.videolina.it/video/musica",
-          "mediaUrl": "",
-          "embedUrl": "https://www.googletagmanager.com/ns.html?id=GTM-564F7CG"
-        }
-      ]
+      "items": []
     },
     "catalan-tv": {
       "name": "Catalan TV",
@@ -100,70 +15,70 @@
           "date": "Thu, 31 Dec 2026",
           "pageUrl": "https://www.catalantv.it/tg-31-dicembre-2026/",
           "mediaUrl": "",
-          "embedUrl": "https://www.youtube.com/embed/eUwi4iiSnXw?autoplay=1&playsinline=1&rel=0"
+          "embedUrl": "https://www.youtube.com/embed/eUwi4iiSnXw?autoplay=1&playsinline=1&rel=0&cc_load_policy=0&iv_load_policy=3"
         },
         {
           "title": "TG 30 Dicembre 2026",
           "date": "Wed, 30 Dec 2026",
           "pageUrl": "https://www.catalantv.it/tg-30-dicembre-2026/",
           "mediaUrl": "",
-          "embedUrl": "https://www.youtube.com/embed/eUwi4iiSnXw?autoplay=1&playsinline=1&rel=0"
+          "embedUrl": "https://www.youtube.com/embed/eUwi4iiSnXw?autoplay=1&playsinline=1&rel=0&cc_load_policy=0&iv_load_policy=3"
         },
         {
           "title": "TG 29 Dicembre 2026",
           "date": "Tue, 29 Dec 2026",
           "pageUrl": "https://www.catalantv.it/tg-29-dicembre-2026/",
           "mediaUrl": "",
-          "embedUrl": "https://www.youtube.com/embed/eUwi4iiSnXw?autoplay=1&playsinline=1&rel=0"
+          "embedUrl": "https://www.youtube.com/embed/eUwi4iiSnXw?autoplay=1&playsinline=1&rel=0&cc_load_policy=0&iv_load_policy=3"
         },
         {
           "title": "TG 28 Dicembre 2026",
           "date": "Mon, 28 Dec 2026",
           "pageUrl": "https://www.catalantv.it/tg-28-dicembre-2026/",
           "mediaUrl": "",
-          "embedUrl": "https://www.youtube.com/embed/eUwi4iiSnXw?autoplay=1&playsinline=1&rel=0"
+          "embedUrl": "https://www.youtube.com/embed/eUwi4iiSnXw?autoplay=1&playsinline=1&rel=0&cc_load_policy=0&iv_load_policy=3"
         },
         {
           "title": "TG 24 Dicembre 2026",
           "date": "Thu, 24 Dec 2026",
           "pageUrl": "https://www.catalantv.it/tg-24-dicembre-2026/",
           "mediaUrl": "",
-          "embedUrl": "https://www.youtube.com/embed/eUwi4iiSnXw?autoplay=1&playsinline=1&rel=0"
+          "embedUrl": "https://www.youtube.com/embed/eUwi4iiSnXw?autoplay=1&playsinline=1&rel=0&cc_load_policy=0&iv_load_policy=3"
         },
         {
           "title": "TG 23 Dicembre 2026",
           "date": "Wed, 23 Dec 2026",
           "pageUrl": "https://www.catalantv.it/tg-23-dicembre-2026/",
           "mediaUrl": "",
-          "embedUrl": "https://www.youtube.com/embed/eUwi4iiSnXw?autoplay=1&playsinline=1&rel=0"
+          "embedUrl": "https://www.youtube.com/embed/eUwi4iiSnXw?autoplay=1&playsinline=1&rel=0&cc_load_policy=0&iv_load_policy=3"
         },
         {
           "title": "TG 22 Dicembre 2026",
           "date": "Tue, 22 Dec 2026",
           "pageUrl": "https://www.catalantv.it/tg-22-dicembre-2026/",
           "mediaUrl": "",
-          "embedUrl": "https://www.youtube.com/embed/eUwi4iiSnXw?autoplay=1&playsinline=1&rel=0"
+          "embedUrl": "https://www.youtube.com/embed/eUwi4iiSnXw?autoplay=1&playsinline=1&rel=0&cc_load_policy=0&iv_load_policy=3"
         },
         {
           "title": "TG 21 Dicembre 2026",
           "date": "Mon, 21 Dec 2026",
           "pageUrl": "https://www.catalantv.it/tg-21-dicembre-2026/",
           "mediaUrl": "",
-          "embedUrl": "https://www.youtube.com/embed/eUwi4iiSnXw?autoplay=1&playsinline=1&rel=0"
+          "embedUrl": "https://www.youtube.com/embed/eUwi4iiSnXw?autoplay=1&playsinline=1&rel=0&cc_load_policy=0&iv_load_policy=3"
         },
         {
           "title": "TG 19 Dicembre 2026",
           "date": "Sat, 19 Dec 2026",
           "pageUrl": "https://www.catalantv.it/tg-19-dicembre-2026/",
           "mediaUrl": "",
-          "embedUrl": "https://www.youtube.com/embed/eUwi4iiSnXw?autoplay=1&playsinline=1&rel=0"
+          "embedUrl": "https://www.youtube.com/embed/eUwi4iiSnXw?autoplay=1&playsinline=1&rel=0&cc_load_policy=0&iv_load_policy=3"
         },
         {
           "title": "TG 18 Dicembre 2026",
           "date": "Fri, 18 Dec 2026",
           "pageUrl": "https://www.catalantv.it/tg-18-dicembre-2026/",
           "mediaUrl": "",
-          "embedUrl": "https://www.youtube.com/embed/eUwi4iiSnXw?autoplay=1&playsinline=1&rel=0"
+          "embedUrl": "https://www.youtube.com/embed/eUwi4iiSnXw?autoplay=1&playsinline=1&rel=0&cc_load_policy=0&iv_load_policy=3"
         }
       ]
     }
