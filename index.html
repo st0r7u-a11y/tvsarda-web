@@ -5,14 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0B1020">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>TV Sarda Web — Dirette regionali</title>
+  <title>TV Sarda Web — Dirette e On Demand</title>
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/favicon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div id="app" class="app-shell">
-    <!-- Backdrop per drawer su schermi stretti -->
     <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
     <!-- Barra laterale canali -->
@@ -22,7 +21,7 @@
           <img src="assets/favicon.png" alt="Logo TV Sarda" class="brand-icon">
           <div>
             <h1 class="brand-title">TV Sarda Web</h1>
-            <p class="brand-sub">Prototipo v0.1 · Dirette &amp; TG</p>
+            <p class="brand-sub">v0.2 · Dirette &amp; TG On Demand</p>
           </div>
         </div>
         <button id="btn-close-sidebar" class="icon-btn mobile-only" type="button" title="Chiudi menu" aria-label="Chiudi menu">✕</button>
@@ -35,11 +34,8 @@
         </section>
 
         <section class="nav-group" aria-labelledby="vod-heading">
-          <div id="vod-heading" class="group-label">On Demand (link rapidi)</div>
+          <div id="vod-heading" class="group-label">On Demand (integrato)</div>
           <div id="vod-list" class="channel-list"></div>
-          <p class="group-note">
-            I TG si aprono sul sito ufficiale in una nuova scheda. L'elenco automatico verrà aggiunto con GitHub Actions.
-          </p>
         </section>
       </div>
 
@@ -52,13 +48,18 @@
       </footer>
     </aside>
 
-    <!-- Area principale player -->
+    <!-- Area principale -->
     <main id="player-stage" class="player-stage">
       <header id="topbar" class="topbar">
         <div class="topbar-left">
           <button id="btn-toggle-sidebar" class="ctrl-btn" type="button" title="Mostra/nascondi canali (M)" aria-label="Mostra o nascondi canali">
             <span aria-hidden="true">≡</span>
             <span class="btn-label">Canali</span>
+          </button>
+
+          <button id="btn-vod-back" class="ctrl-btn hidden" type="button" title="Torna all'elenco edizioni" aria-label="Torna all'elenco">
+            <span aria-hidden="true">←</span>
+            <span class="btn-label">Elenco</span>
           </button>
 
           <div id="now-playing" class="now-playing">
@@ -81,7 +82,7 @@
             <span aria-hidden="true">⛶</span>
             <span class="btn-label">Intero</span>
           </button>
-          <a id="btn-open-site" class="ctrl-btn hidden" href="#" target="_blank" rel="noopener noreferrer" title="Apri il sito ufficiale in una nuova scheda">
+          <a id="btn-open-site" class="ctrl-btn hidden" href="#" target="_blank" rel="noopener noreferrer" title="Apri la pagina originale in una nuova scheda">
             <span aria-hidden="true">↗</span>
             <span class="btn-label">Sito</span>
           </a>
@@ -89,20 +90,44 @@
       </header>
 
       <div id="stage-body" class="stage-body">
-        <!-- Schermata iniziale con card grandi (comoda anche su Fire TV / Silk) -->
+        <!-- Schermata iniziale -->
         <section id="welcome-screen" class="welcome-screen" aria-label="Scegli una diretta">
           <div class="welcome-inner">
-            <div class="welcome-kicker">Test Amazon Silk &amp; Browser</div>
+            <div class="welcome-kicker">TV Sarda Web · Amazon Silk</div>
             <h2 class="welcome-title">Scegli una diretta regionale</h2>
             <p class="welcome-desc">
-              Clicca un canale per avviarlo direttamente dentro la pagina senza reinstallare l'APK.
-              Se uno stream ha problemi, usa <strong>Sorgente</strong> o <strong>Sito</strong> nella barra in alto.
+              Avvia le dirette oppure apri <strong>Videolina TG</strong> e <strong>Catalan TV</strong> dalla barra laterale per vedere le ultime edizioni direttamente qui dentro.
             </p>
             <div id="welcome-grid" class="welcome-grid"></div>
           </div>
         </section>
 
-        <!-- Iframe per embed Dailymotion / fallback pagina ufficiale -->
+        <!-- Browser On Demand integrato -->
+        <section id="vod-browser" class="vod-browser hidden" aria-label="Edizioni On Demand">
+          <div class="vod-browser-inner">
+            <div class="vod-header">
+              <div>
+                <h2 id="vod-browser-title" class="vod-title">On Demand</h2>
+                <p id="vod-browser-meta" class="vod-meta">Ultime edizioni disponibili</p>
+              </div>
+              <div class="vod-header-actions">
+                <button id="btn-vod-refresh" class="ctrl-btn" type="button" title="Ricarica vod.json">↻ Aggiorna lista</button>
+                <a id="btn-vod-external" class="ctrl-btn" href="#" target="_blank" rel="noopener noreferrer">↗ Sito ufficiale</a>
+              </div>
+            </div>
+            <div id="vod-empty" class="vod-empty hidden">
+              <h3 id="vod-empty-title">Elenco non ancora aggiornato</h3>
+              <p id="vod-empty-msg">
+                L'elenco automatico viene compilato da GitHub Actions (workflow <strong>Update VOD</strong>) dentro <code>vod.json</code>.
+                Nel frattempo puoi aprire la pagina ufficiale qui sotto.
+              </p>
+              <a id="btn-vod-empty-link" class="action-btn primary" href="#" target="_blank" rel="noopener noreferrer">↗ Apri pagina ufficiale</a>
+            </div>
+            <div id="vod-grid" class="vod-grid"></div>
+          </div>
+        </section>
+
+        <!-- Iframe per embed Dailymotion / YouTube / Vimeo / fallback -->
         <iframe
           id="player-iframe"
           class="player-frame hidden"
@@ -113,7 +138,7 @@
           referrerpolicy="strict-origin-when-cross-origin"
         ></iframe>
 
-        <!-- Video nativo + hls.js per stream .m3u8 (Uno4) -->
+        <!-- Video nativo + hls.js per stream .m3u8 o .mp4 -->
         <video
           id="player-video"
           class="player-video hidden"
@@ -122,22 +147,22 @@
           preload="auto"
         ></video>
 
-        <!-- Pulsante sblocco autoplay se il browser blocca la partenza con audio -->
+        <!-- Pulsante sblocco autoplay -->
         <button id="btn-unmute-play" class="big-play-overlay hidden" type="button">
           ▶ Avvia riproduzione
         </button>
 
-        <!-- Indicatore di caricamento discreto -->
+        <!-- Indicatore di caricamento -->
         <div id="loading-pill" class="loading-pill hidden" role="status" aria-live="polite">
           <span class="spinner" aria-hidden="true"></span>
           <span id="loading-text">Caricamento in corso…</span>
         </div>
 
-        <!-- Scheda errore / fallback -->
+        <!-- Fallback -->
         <div id="fallback-panel" class="fallback-panel hidden" role="alert">
           <div class="fallback-card">
             <h3 id="fallback-title">Impossibile avviare lo stream diretto</h3>
-            <p id="fallback-message">Il browser potrebbe aver bloccato il flusso HLS (CORS) oppure il server non risponde.</p>
+            <p id="fallback-message">Il browser potrebbe aver bloccato il flusso (CORS) oppure il server non risponde.</p>
             <div class="fallback-actions">
               <button id="btn-fallback-embed" class="action-btn primary" type="button">Prova pagina ufficiale qui</button>
               <button id="btn-fallback-retry" class="action-btn" type="button">↻ Riprova flusso</button>
@@ -151,7 +176,6 @@
     </main>
   </div>
 
-  <!-- hls.js per riprodurre flussi .m3u8 su browser che non li supportano nativamente (Silk / Chrome / Firefox) -->
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1" defer></script>
   <script src="app.js" defer></script>
 </body>

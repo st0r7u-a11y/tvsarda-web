@@ -1,0 +1,15 @@
+{
+  "updatedAt": "",
+  "sources": {
+    "videolina-tg": {
+      "name": "Videolina TG",
+      "pageUrl": "https://www.videolina.it/tg/edizioni",
+      "items": []
+    },
+    "catalan-tv": {
+      "name": "Catalan TV",
+      "pageUrl": "https://www.catalantv.it/category/tg-del-giorno/",
+      "items": []
+    }
+  }
+}

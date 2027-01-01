@@ -1,5 +1,5 @@
 {
-  "version": "0.1",
+  "version": "0.2",
   "updatedAt": "2027-01-01",
   "live": [
     {
@@ -51,10 +51,10 @@
       "name": "Videolina TG",
       "subtitle": "Repliche ed edizioni del telegiornale",
       "logo": "assets/logo_videolina.png",
-      "badge": "SITO ↗",
+      "badge": "TG VOD",
       "accent": "amber",
-      "type": "external",
-      "url": "https://www.videolina.it/tg/edizioni",
+      "type": "vod",
+      "sourceKey": "videolina-tg",
       "pageUrl": "https://www.videolina.it/tg/edizioni"
     },
     {
@@ -62,10 +62,10 @@
       "name": "Catalan TV",
       "subtitle": "TG del giorno on demand da Alghero",
       "logo": "assets/logo_catalantv.png",
-      "badge": "SITO ↗",
+      "badge": "TG VOD",
       "accent": "teal",
-      "type": "external",
-      "url": "https://www.catalantv.it/category/tg-del-giorno/",
+      "type": "vod",
+      "sourceKey": "catalan-tv",
       "pageUrl": "https://www.catalantv.it/category/tg-del-giorno/"
     }
   ]
