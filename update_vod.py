@@ -114,7 +114,8 @@ def extract_media_from_html(page_html: str, base_url: str) -> tuple[str, str]:
             re.I,
         )
         if yt:
-            embed_url = f"https://www.youtube.com/embed/{yt.group(1)}?autoplay=1&playsinline=1&rel=0"
+            embed_url = f"https://www.youtube.com/embed/{yt.group(1)}?autoplay=1&playsinline=1&rel=0&cc_load_policy=0&iv_load_policy=3"
+
 
     if not embed_url:
         vm = re.search(r'(?:player\.)?vimeo\.com/(?:video/)?(\d{6,12})', page_html, re.I)
