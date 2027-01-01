@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1020">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>TV Sarda Web — Dirette regionali</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Backdrop per drawer su schermi stretti -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Barra laterale canali -->
+    <aside id="sidebar" class="sidebar" aria-label="Elenco canali">
+      <div class="sidebar-header">
+        <div class="brand">
+          <img src="assets/favicon.png" alt="Logo TV Sarda" class="brand-icon">
+          <div>
+            <h1 class="brand-title">TV Sarda Web</h1>
+            <p class="brand-sub">Prototipo v0.1 · Dirette &amp; TG</p>
+          </div>
+        </div>
+        <button id="btn-close-sidebar" class="icon-btn mobile-only" type="button" title="Chiudi menu" aria-label="Chiudi menu">✕</button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <section class="nav-group" aria-labelledby="live-heading">
+          <div id="live-heading" class="group-label">Dirette TV</div>
+          <div id="live-list" class="channel-list"></div>
+        </section>
+
+        <section class="nav-group" aria-labelledby="vod-heading">
+          <div id="vod-heading" class="group-label">On Demand (link rapidi)</div>
+          <div id="vod-list" class="channel-list"></div>
+          <p class="group-note">
+            I TG si aprono sul sito ufficiale in una nuova scheda. L'elenco automatico verrà aggiunto con GitHub Actions.
+          </p>
+        </section>
+      </div>
+
+      <footer class="sidebar-footer">
+        <div class="config-status">
+          <span class="status-dot" id="config-dot"></span>
+          <span id="config-status-text">Caricamento canali…</span>
+        </div>
+        <div class="shortcut-hint">Tasti: 1–3 canali · M menu · F intero · R ricarica</div>
+      </footer>
+    </aside>
+
+    <!-- Area principale player -->
+    <main id="player-stage" class="player-stage">
+      <header id="topbar" class="topbar">
+        <div class="topbar-left">
+          <button id="btn-toggle-sidebar" class="ctrl-btn" type="button" title="Mostra/nascondi canali (M)" aria-label="Mostra o nascondi canali">
+            <span aria-hidden="true">≡</span>
+            <span class="btn-label">Canali</span>
+          </button>
+
+          <div id="now-playing" class="now-playing">
+            <span id="now-dot" class="live-dot hidden" aria-hidden="true"></span>
+            <span id="now-title" class="now-title">Seleziona un canale</span>
+            <span id="now-mode" class="mode-pill hidden">—</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button id="btn-switch-source" class="ctrl-btn hidden" type="button" title="Cambia sorgente del canale">
+            <span aria-hidden="true">⇄</span>
+            <span id="btn-switch-label" class="btn-label">Sorgente</span>
+          </button>
+          <button id="btn-reload" class="ctrl-btn hidden" type="button" title="Ricarica stream (R)" aria-label="Ricarica stream">
+            <span aria-hidden="true">↻</span>
+            <span class="btn-label">Ricarica</span>
+          </button>
+          <button id="btn-fullscreen" class="ctrl-btn" type="button" title="Schermo intero (F)" aria-label="Schermo intero">
+            <span aria-hidden="true">⛶</span>
+            <span class="btn-label">Intero</span>
+          </button>
+          <a id="btn-open-site" class="ctrl-btn hidden" href="#" target="_blank" rel="noopener noreferrer" title="Apri il sito ufficiale in una nuova scheda">
+            <span aria-hidden="true">↗</span>
+            <span class="btn-label">Sito</span>
+          </a>
+        </div>
+      </header>
+
+      <div id="stage-body" class="stage-body">
+        <!-- Schermata iniziale con card grandi (comoda anche su Fire TV / Silk) -->
+        <section id="welcome-screen" class="welcome-screen" aria-label="Scegli una diretta">
+          <div class="welcome-inner">
+            <div class="welcome-kicker">Test Amazon Silk &amp; Browser</div>
+            <h2 class="welcome-title">Scegli una diretta regionale</h2>
+            <p class="welcome-desc">
+              Clicca un canale per avviarlo direttamente dentro la pagina senza reinstallare l'APK.
+              Se uno stream ha problemi, usa <strong>Sorgente</strong> o <strong>Sito</strong> nella barra in alto.
+            </p>
+            <div id="welcome-grid" class="welcome-grid"></div>
+          </div>
+        </section>
+
+        <!-- Iframe per embed Dailymotion / fallback pagina ufficiale -->
+        <iframe
+          id="player-iframe"
+          class="player-frame hidden"
+          title="Player TV Sarda"
+          src="about:blank"
+          allow="autoplay; fullscreen; picture-in-picture; encrypted-media; web-share"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+
+        <!-- Video nativo + hls.js per stream .m3u8 (Uno4) -->
+        <video
+          id="player-video"
+          class="player-video hidden"
+          controls
+          playsinline
+          preload="auto"
+        ></video>
+
+        <!-- Pulsante sblocco autoplay se il browser blocca la partenza con audio -->
+        <button id="btn-unmute-play" class="big-play-overlay hidden" type="button">
+          ▶ Avvia riproduzione
+        </button>
+
+        <!-- Indicatore di caricamento discreto -->
+        <div id="loading-pill" class="loading-pill hidden" role="status" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="loading-text">Caricamento in corso…</span>
+        </div>
+
+        <!-- Scheda errore / fallback -->
+        <div id="fallback-panel" class="fallback-panel hidden" role="alert">
+          <div class="fallback-card">
+            <h3 id="fallback-title">Impossibile avviare lo stream diretto</h3>
+            <p id="fallback-message">Il browser potrebbe aver bloccato il flusso HLS (CORS) oppure il server non risponde.</p>
+            <div class="fallback-actions">
+              <button id="btn-fallback-embed" class="action-btn primary" type="button">Prova pagina ufficiale qui</button>
+              <button id="btn-fallback-retry" class="action-btn" type="button">↻ Riprova flusso</button>
+              <a id="btn-fallback-external" class="action-btn" href="#" target="_blank" rel="noopener noreferrer">↗ Apri sul sito</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <!-- hls.js per riprodurre flussi .m3u8 su browser che non li supportano nativamente (Silk / Chrome / Firefox) -->
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{
+  "version": "0.1",
+  "updatedAt": "2027-01-01",
+  "live": [
+    {
+      "id": "videolina",
+      "name": "Videolina",
+      "subtitle": "Diretta TV · Dailymotion Embed",
+      "logo": "assets/logo_videolina.png",
+      "badge": "LIVE",
+      "type": "iframe",
+      "url": "https://geo.dailymotion.com/player/x1jo48.html?video=k5IzEKA6K34xZiEXbVm&autoplay=1",
+      "fallbackEmbedUrl": "https://www.videolina.it/",
+      "pageUrl": "https://www.videolina.it/",
+      "sourceLabel": "Player Dailymotion",
+      "fallbackLabel": "Sito ufficiale",
+      "note": "In caso di blocco dell'embed, usa 'Sorgente' o 'Apri sito'."
+    },
+    {
+      "id": "sardegna1",
+      "name": "Sardegna 1",
+      "subtitle": "Diretta TV · Dailymotion Embed",
+      "logo": "assets/logo_sardegna1.png",
+      "badge": "LIVE",
+      "type": "iframe",
+      "url": "https://geo.dailymotion.com/player/x1jr3i.html?video=x893du6&autoplay=1",
+      "fallbackEmbedUrl": "https://sardegna1.it/live/diretta-live/",
+      "pageUrl": "https://sardegna1.it/live/diretta-live/",
+      "sourceLabel": "Player Dailymotion",
+      "fallbackLabel": "Sito ufficiale",
+      "note": "In caso di blocco dell'embed, usa 'Sorgente' o 'Apri sito'."
+    },
+    {
+      "id": "uno4",
+      "name": "Uno4",
+      "subtitle": "Diretta HD · HLS / Fallback Sito",
+      "logo": "assets/logo_uno4.png",
+      "badge": "LIVE",
+      "type": "hls",
+      "url": "https://cdn.uno4.it/index.m3u8",
+      "fallbackEmbedUrl": "https://uno4.it/diretta/",
+      "pageUrl": "https://uno4.it/diretta/",
+      "sourceLabel": "HLS diretto",
+      "fallbackLabel": "Sito ufficiale",
+      "note": "Se il browser blocca lo stream .m3u8 (CORS), passa alla pagina ufficiale."
+    }
+  ],
+  "ondemand": [
+    {
+      "id": "videolina-tg",
+      "name": "Videolina TG",
+      "subtitle": "Repliche ed edizioni del telegiornale",
+      "logo": "assets/logo_videolina.png",
+      "badge": "SITO ↗",
+      "accent": "amber",
+      "type": "external",
+      "url": "https://www.videolina.it/tg/edizioni",
+      "pageUrl": "https://www.videolina.it/tg/edizioni"
+    },
+    {
+      "id": "catalan-tv",
+      "name": "Catalan TV",
+      "subtitle": "TG del giorno on demand da Alghero",
+      "logo": "assets/logo_catalantv.png",
+      "badge": "SITO ↗",
+      "accent": "teal",
+      "type": "external",
+      "url": "https://www.catalantv.it/category/tg-del-giorno/",
+      "pageUrl": "https://www.catalantv.it/category/tg-del-giorno/"
+    }
+  ]
+}
