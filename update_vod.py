@@ -2,7 +2,6 @@
 """
 Aggiorna automaticamente vod.json (Videolina TG e Catalan TV) e,
 se trova nuovi URL Dailymotion live, aggiorna anche channels.json.
-Eseguito periodicamente da GitHub Actions senza dipendenze esterne.
 """
 
 from __future__ import annotations
@@ -12,7 +11,6 @@ import html
 import json
 import re
 import sys
-import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -20,6 +18,36 @@ import xml.etree.ElementTree as ET
 UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+)
+
+BLOCKED_IFRAME_DOMAINS = (
+    "googletagmanager.com",
+    "google-analytics.com",
+    "doubleclick.net",
+    "googlesyndication.com",
+    "googleadservices.com",
+    "facebook.com/plugins",
+    "cookiebot.com",
+    "iubenda.com",
+    "consent.",
+    "recaptcha",
+)
+
+VIDEOLINA_SKIP_SLUGS = (
+    "/tg/edizioni",
+    "/tg/servizi",
+    "/tg/anteprime",
+    "/video/cronaca",
+    "/video/cultura",
+    "/video/spettacolo",
+    "/video/cabaret",
+    "/video/ambiente",
+    "/video/enogastronomia",
+    "/video/tradizione",
+    "/video/salute",
+    "/video/musica",
+    "/video/musicasarda",
+    "/video/sport",
 )
 
 
@@ -41,8 +69,13 @@ def clean_text(raw: str) -> str:
     return re.sub(r"\s+", " ", txt).strip()
 
 
+def is_blocked_iframe(url: str) -> bool:
+    low = (url or "").lower()
+    return any(dom in low for dom in BLOCKED_IFRAME_DOMAINS)
+
+
 def extract_media_from_html(page_html: str, base_url: str) -> tuple[str, str]:
-    """Restituisce (mediaUrl, embedUrl) trovati nella pagina dell'edizione."""
+    """Restituisce (mediaUrl, embedUrl) ignorando iframe di tracciamento."""
     if not page_html:
         return "", ""
 
@@ -60,7 +93,7 @@ def extract_media_from_html(page_html: str, base_url: str) -> tuple[str, str]:
             if "poster" not in cand.lower() and "thumb" not in cand.lower():
                 media_url = cand
 
-    # 2. Cerca embed Dailymotion / YouTube / Vimeo
+    # 2. Embed Dailymotion / YouTube / Vimeo
     dm_geo = re.search(
         r'https://geo\.dailymotion\.com/player/[a-zA-Z0-9]+\.html\?[^\s"\'<>]+',
         page_html,
@@ -88,15 +121,28 @@ def extract_media_from_html(page_html: str, base_url: str) -> tuple[str, str]:
         if vm:
             embed_url = f"https://player.vimeo.com/video/{vm.group(1)}?autoplay=1&playsinline=1"
 
+    # 3. Fallback iframe generico (filtrando tracker/banner)
     if not embed_url and not media_url:
-        m_iframe = re.search(r'<iframe[^>]+src=["\']([^"\']+)["\']', page_html, re.I)
-        if m_iframe:
-            src = html.unescape(m_iframe.group(1).strip())
+        for src_raw in re.findall(r'<iframe[^>]+src=["\']([^"\']+)["\']', page_html, re.I):
+            src = html.unescape(src_raw.strip())
             full = urllib.parse.urljoin(base_url, src)
-            if full.startswith("https://"):
+            if full.startswith("https://") and not is_blocked_iframe(full):
                 embed_url = full
+                break
 
     return media_url, embed_url
+
+
+def is_videolina_episode_url(full_url: str) -> bool:
+    parsed = urllib.parse.urlparse(full_url)
+    path = parsed.path.rstrip("/").lower()
+    if any(path == skip for skip in VIDEOLINA_SKIP_SLUGS):
+        return False
+    # Le vere edizioni/servizi di Videolina hanno un ID numerico, una data o più livelli nel path
+    if re.search(r'/\d{4,}|\b\d{1,2}[-_/]\d{1,2}[-_/]\d{2,4}\b|edizione|tg-del', path):
+        return True
+    parts = [p for p in path.split("/") if p]
+    return len(parts) >= 3 and parts[0] in ("tg", "video")
 
 
 def fetch_videolina_tg(limit: int = 12) -> list[dict]:
@@ -110,25 +156,24 @@ def fetch_videolina_tg(limit: int = 12) -> list[dict]:
         return items
 
     pattern = re.compile(
-        r'<a[^>]+href=["\']([^"\']*(?:/tg/|/video/|/edizione)[^"\']*)["\'][^>]*>(.*?)</a>',
+        r'<a[^>]+href=["\']([^"\']*(?:/tg/|/video/)[^"\']*)["\'][^>]*>(.*?)</a>',
         re.I | re.S,
     )
     for href, inner in pattern.findall(page):
         full_url = urllib.parse.urljoin(list_url, html.unescape(href.strip()))
         norm = full_url.rstrip("/")
-        if norm in seen or norm == list_url.rstrip("/") or norm == "https://www.videolina.it":
+        if norm in seen or any(x in full_url.lower() for x in ("#", "mailto:", "javascript:")):
             continue
-        if any(x in full_url.lower() for x in ("#", "mailto:", "javascript:")):
+        if not is_videolina_episode_url(full_url):
             continue
         title = clean_text(inner)
-        if len(title) < 5:
+        if len(title) < 6:
             continue
         seen.add(norm)
         date_match = re.search(r'\b(\d{1,2}[/-]\d{1,2}[/-]\d{2,4})\b', title)
-        date_str = date_match.group(1) if date_match else ""
         items.append({
             "title": title[:140],
-            "date": date_str,
+            "date": date_match.group(1) if date_match else "",
             "pageUrl": full_url,
             "mediaUrl": "",
             "embedUrl": "",
@@ -136,7 +181,6 @@ def fetch_videolina_tg(limit: int = 12) -> list[dict]:
         if len(items) >= limit:
             break
 
-    # Risolvi il player per le prime edizioni
     for item in items:
         try:
             ep_html = fetch_text(item["pageUrl"], referer=list_url, timeout=10)
@@ -182,33 +226,6 @@ def fetch_catalan_tv(limit: int = 12) -> list[dict]:
     except Exception as exc:
         print(f"[WARN] Catalan TV RSS error: {exc}", file=sys.stderr)
 
-    # Fallback archivio HTML se il feed non ha restituito nulla
-    if not items:
-        try:
-            page = fetch_text(archive_url, referer="https://www.catalantv.it/")
-            seen: set[str] = set()
-            for href, inner in re.findall(r'<a[^>]+href=["\']([^"\']*catalantv\.it/[^"\']+)["\'][^>]*>(.*?)</a>', page, re.I | re.S):
-                full_url = html.unescape(href.strip())
-                if "/category/" in full_url or "/tag/" in full_url or full_url.rstrip("/") == "https://www.catalantv.it":
-                    continue
-                if full_url in seen:
-                    continue
-                title = clean_text(inner)
-                if "tg" not in title.lower() and "telegiornale" not in title.lower():
-                    continue
-                seen.add(full_url)
-                items.append({
-                    "title": title[:140],
-                    "date": "",
-                    "pageUrl": full_url,
-                    "mediaUrl": "",
-                    "embedUrl": "",
-                })
-                if len(items) >= limit:
-                    break
-        except Exception as exc:
-            print(f"[WARN] Catalan TV archive error: {exc}", file=sys.stderr)
-
     for item in items:
         if item["mediaUrl"] or item["embedUrl"]:
             continue
@@ -224,7 +241,6 @@ def fetch_catalan_tv(limit: int = 12) -> list[dict]:
 
 
 def refresh_live_channels(channels_path: str = "channels.json") -> bool:
-    """Aggiorna gli URL Dailymotion live in channels.json se trova link validi sui siti ufficiali."""
     try:
         with open(channels_path, "r", encoding="utf-8") as f:
             data = json.load(f)
@@ -255,22 +271,8 @@ def refresh_live_channels(channels_path: str = "channels.json") -> bool:
 
 def main() -> int:
     now_label = dt.datetime.now(dt.timezone.utc).strftime("%d/%m/%Y %H:%M UTC")
-
-    old_sources = {}
-    try:
-        with open("vod.json", "r", encoding="utf-8") as f:
-            old_sources = json.load(f).get("sources", {})
-    except Exception:
-        pass
-
     videolina_items = fetch_videolina_tg()
     catalan_items = fetch_catalan_tv()
-
-    # Mantiene i vecchi dati se una chiamata momentaneamente fallisce
-    if not videolina_items and old_sources.get("videolina-tg", {}).get("items"):
-        videolina_items = old_sources["videolina-tg"]["items"]
-    if not catalan_items and old_sources.get("catalan-tv", {}).get("items"):
-        catalan_items = old_sources["catalan-tv"]["items"]
 
     vod_out = {
         "updatedAt": now_label,
